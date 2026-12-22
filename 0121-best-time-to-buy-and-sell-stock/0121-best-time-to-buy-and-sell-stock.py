@@ -1,11 +1,20 @@
+
 class Solution:
-    def maxProfit(self, prices):
-        low = prices[0]
-        best = 0
-        for p in prices:
-            low = min(low, p)
-            best = max(best, p - low)
-        return best
+    def maxProfit(self, prices: List[int]) -> int:
+        min_price = float('inf')
+        max_profit = 0
+
+        for price in prices:
+            if price < min_price:
+                min_price = price
+
+            profit = price - min_price
+
+            if profit > max_profit:
+                max_profit = profit
+
+        return max_profit
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
